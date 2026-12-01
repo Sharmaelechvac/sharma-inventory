@@ -11,7 +11,7 @@
      cached, so the encrypted flow stays exactly as-is.
    - Everything else (logos, assets, version.json): straight to network.
    Holds no data, passcodes or keys. */
-var VERSION = "sk-shell-inv-20261201-1";
+var VERSION = "sk-shell-inv-20261201-2";
 var DATA = "sk-data-v1";
 var SCOPE = self.registration.scope;
 var SHELL = new URL("index.html", SCOPE).href;

@@ -71,6 +71,9 @@ if (catalogPath) {
       unit: r.unit ?? r.uom ?? "ea",
       supplier: null,
       spec: r.description ?? r.specs ?? r.spec ?? null,
+      catalogId: r.id ?? null,
+      hasPhoto: r.has_photo ?? null,
+      hasCutsheet: r.has_cutsheet ?? null,
       source: "catalog",
     });
   }
