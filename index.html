@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" class="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#264387">
+<meta name="color-scheme" content="light">
+<script>(function(){try{if(localStorage.getItem("sk-scheme")==="dark"){var d=document.documentElement;d.setAttribute("data-scheme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#1a2f61"}}catch(e){}})()</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Inventory">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="kit/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="kit/assets/favicon-32.png">
+<link rel="stylesheet" href="kit/sharma-kit.css">
+<script src="kit/sharma-kit.js" defer></script>
+<script src="assets/refresh.js" defer></script>
+<script src="assets/app.js" defer></script>
+
+<title>Inventory · Sharma Electric &amp; HVAC</title>
+<style>
+/* Inventory only: everything else comes from the Sharma kit */
+html.inv-locked .sk-header, html.inv-locked .sk-stackview, html.inv-locked .sk-tabbar, html.inv-locked .sk-offline{display:none}
+html:not(.inv-locked) #inv-lock{display:none}
+.inv-count{font-variant-numeric:tabular-nums;font-weight:700}
+.inv-low{color:#b3261e;font-weight:700}
+.inv-hero{padding:18px 0 4px}
+.inv-hero__name{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0}
+.inv-hero__sub{font-size:16px;color:var(--sk-text-2);margin:6px 0 0;line-height:1.4}
+.inv-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.inv-actions .sk-btn{flex:1 1 30%;min-height:52px;font-size:17px}
+.inv-foot{padding:22px 0 30px;text-align:center}
+.inv-foot img{width:150px;max-width:60%;opacity:.85}
+.inv-big{font-size:20px}
+.inv-form .sk-field{margin-bottom:14px}
+.inv-form label{display:block;font-weight:600;margin-bottom:6px}
+.inv-form input,.inv-form select,.inv-form textarea{width:100%;font-size:18px;padding:12px;border-radius:10px}
+</style>
+</head>
+<body class="sk">
+
+<form class="sk-lock" id="inv-lock" autocomplete="off">
+  <img class="sk-lock__logo" src="kit/assets/logo-white-lock.png" alt="Sharma Electric &amp; HVAC">
+  <h1 class="sk-lock__app">Inventory</h1>
+  <p class="sk-lock__hint">Enter your passcode</p>
+  <div class="sk-lock__field">
+    <input type="password" id="lock-code" aria-label="Passcode" placeholder="Passcode" required autofocus autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    <p class="sk-lock__err" id="lock-err" role="alert" style="margin:0"></p>
+    <button class="sk-btn" type="submit">Unlock</button>
+  </div>
+  <p class="sk-lock__hint" style="margin-top:18px;font-size:15px">Stays unlocked until you lock it or close this tab.</p>
+  <p class="sk-lock__foot">Sharma Electric &amp; HVAC<br>Lic. EC13013924 · CAC1823596</p>
+</form>
+
+<header class="sk-header">
+  <div class="sk-header__bar">
+    <img src="kit/assets/logo-white-header.png" alt="Sharma Electric &amp; HVAC" style="height:30px">
+    <span style="font-weight:700;font-size:19px;margin-left:10px">Inventory</span>
+    <span style="flex:1"></span>
+    <button class="sk-iconbtn" type="button" data-refresh aria-label="Refresh"><svg class="sk-icon" aria-hidden="true"><use href="#i-download"/></svg></button>
+    <button class="sk-iconbtn" type="button" id="inv-lockbtn" aria-label="Lock"><svg class="sk-icon" aria-hidden="true"><use href="#i-lock"/></svg></button>
+  </div>
+</header>
+
+<div class="sk-stackview">
+  <main class="sk-main" id="view" aria-live="polite"></main>
+</div>
+
+<nav class="sk-tabbar" aria-label="Sections">
+  <div class="sk-tabbar__inner">
+    <a class="sk-tab" href="#/" data-tab="items" data-match="^#/?$|^#/item|^#/move|^#/edit"><svg class="sk-icon" aria-hidden="true"><use href="#i-list"/></svg>Items</a>
+    <a class="sk-tab" href="#/low" data-tab="low" data-match="^#/low"><svg class="sk-icon" aria-hidden="true"><use href="#i-alert"/></svg>Low stock</a>
+    <a class="sk-tab" href="#/jobs" data-tab="jobs" data-match="^#/jobs|^#/job"><svg class="sk-icon" aria-hidden="true"><use href="#i-building"/></svg>Jobs</a>
+    <a class="sk-tab" href="#/more" data-tab="more" data-match="^#/more"><svg class="sk-icon" aria-hidden="true"><use href="#i-more"/></svg>More</a>
+  </div>
+</nav>
+
+</body>
+</html>
